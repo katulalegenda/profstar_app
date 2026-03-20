@@ -11,15 +11,29 @@ class UserService {
   CollectionReference<Map<String, dynamic>> get _users =>
       _firestore.collection('users');
 
-  Future<void> createUser(AppUser user) async {
-    await _users.doc(user.id).set(user.toMap());
+  // 🔥 СОЗДАНИЕ ПОЛЬЗОВАТЕЛЯ
+  Future<void> createUser({
+    required String uid,
+    required String email,
+  }) async {
+    final doc = _users.doc(uid);
+
+    final snapshot = await doc.get();
+    if (snapshot.exists) return;
+
+    await doc.set({
+      'id': uid,
+      'email': email,
+      'name': email.split('@')[0],
+      'isCollege': false,
+      'interests': [],
+    });
   }
 
+  // 🔥 СЛУШАЕМ ПОЛЬЗОВАТЕЛЯ
   Stream<AppUser?> watchUser(String uid) {
     return _users.doc(uid).snapshots().map((doc) {
-      if (!doc.exists) {
-        return null;
-      }
+      if (!doc.exists) return null;
       return AppUser.fromDoc(doc);
     });
   }

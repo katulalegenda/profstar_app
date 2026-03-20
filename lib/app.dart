@@ -37,6 +37,8 @@ class ProfstarApp extends StatelessWidget {
       title: 'PROFSTAR',
       debugShowCheckedModeBanner: false,
       theme: theme,
+
+      // 💥 ВСЁ управление здесь
       home: const AuthGate(),
     );
   }

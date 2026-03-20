@@ -18,15 +18,19 @@ class AuthGate extends StatelessWidget {
     return StreamBuilder<User?>(
       stream: authService.authStateChanges(),
       builder: (context, authSnapshot) {
+        // 🔄 1. Ждём Firebase
         if (authSnapshot.connectionState == ConnectionState.waiting) {
           return const _LoadingScreen();
         }
 
-        final firebaseUser = authSnapshot.data;
-        if (firebaseUser == null) {
+        // ❌ 2. НЕ ЗАЛОГИНЕН → Login
+        if (!authSnapshot.hasData) {
           return const LoginScreen();
         }
 
+        final firebaseUser = authSnapshot.data!;
+
+        // 🔄 3. Загружаем пользователя из Firestore
         return StreamBuilder<AppUser?>(
           stream: userService.watchUser(firebaseUser.uid),
           builder: (context, userSnapshot) {
@@ -34,11 +38,19 @@ class AuthGate extends StatelessWidget {
               return const _LoadingScreen();
             }
 
-            final appUser = userSnapshot.data;
-            if (appUser == null) {
-              return const LoginScreen();
-            }
+if (!userSnapshot.hasData) {
+  // 🔥 создаём пользователя ПРЯМО ЗДЕСЬ
+  userService.createUser(
+    uid: firebaseUser.uid,
+    email: firebaseUser.email ?? '',
+  );
 
+  return const _LoadingScreen();
+}
+
+            final appUser = userSnapshot.data!;
+
+            // ✅ ВСЁ ОК → В ПРИЛОЖЕНИЕ
             return RootShell(user: appUser);
           },
         );
