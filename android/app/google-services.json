@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "56362399308",
+    "project_id": "profstar-c4699",
+    "storage_bucket": "profstar-c4699.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:56362399308:android:458510e060e7da270fe6e9",
+        "android_client_info": {
+          "package_name": "com.example.profstar_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1CSfIspdg0cTjSmR1NShdrYBdg8CUcrY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:56362399308:android:b6a56036fd89b4f50fe6e9",
+        "android_client_info": {
+          "package_name": "com.profstar.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1CSfIspdg0cTjSmR1NShdrYBdg8CUcrY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
